@@ -33,6 +33,9 @@ def preprocess_batch(texts):
 
 
 def load_pipeline():
+    combined = ROOT / "complaint_pipeline.joblib"
+    if combined.exists():
+        return joblib.load(combined)
     return Pipeline([
         ("preprocess", FunctionTransformer(preprocess_batch, validate=False)),
         ("tfidf", joblib.load(ROOT / "tfidf_vectorizer.joblib")),

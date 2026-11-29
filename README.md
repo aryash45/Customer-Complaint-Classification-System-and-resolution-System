@@ -25,8 +25,8 @@ A traditional, non-transformer NLP system that classifies consumer complaints an
 .
 ├── data/complaints_processed.csv
 ├── nontransformer.ipynb
+├── app.py
 ├── model_pipeline.py
-├── test_model_pipeline.py
 └── requirements.txt
 ```
 
@@ -66,6 +66,16 @@ category = pipeline.predict([
 print(category)
 ```
 
+## Run the frontend
+
+Run the notebook once to generate the model artifacts, then start the app:
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL shown by Streamlit, enter a complaint, and select **Classify complaint**.
+
 ## Run the notebook
 
 Open `nontransformer.ipynb` in Jupyter and run the cells in order. The notebook loads the dataset, removes missing and duplicate records, trains and evaluates the models, saves the artifacts, and runs example complaints through the resolution system.
@@ -79,12 +89,6 @@ On the included holdout split, the Linear SVM achieved approximately:
 - Weighted F1: **85.9%**
 
 These are notebook results from a random 80/20 split and should be treated as a baseline rather than a production guarantee.
-
-## Tests
-
-```bash
-python -m unittest -v test_model_pipeline.py
-```
 
 ## Notes
 
