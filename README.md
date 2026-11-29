@@ -26,9 +26,6 @@ A traditional, non-transformer NLP system that classifies consumer complaints an
 ├── data/complaints_processed.csv
 ├── nontransformer.ipynb
 ├── model_pipeline.py
-├── complaint_pipeline.joblib
-├── complaint_classifier.joblib
-├── tfidf_vectorizer.joblib
 ├── test_model_pipeline.py
 └── requirements.txt
 ```
@@ -51,7 +48,7 @@ The notebook downloads the required NLTK resources in its setup cell. If you use
 
 ## Run inference
 
-From the project directory:
+Run the notebook once first. It trains the models and creates the `.joblib` artifacts locally. Then, from the project directory:
 
 ```bash
 python model_pipeline.py
